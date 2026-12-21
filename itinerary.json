@@ -173,44 +173,16 @@
     {
       "dates": "3/5 – 3/8",
       "area": "京都",
-      "name": "住宿候選（尚未訂）",
+      "name": "Via Inn Prime Kyotoeki Hachijoguchi（已選，尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "Booking.com 12/21 以新日期重查，2間3晚總價，住宿稅到店另付",
+      "est": "雙人房×2＋早餐3晚 NT$16,947，住宿稅到店另付",
       "candidates": [
         {
           "name": "Via Inn Prime 京都車站八條口",
-          "price": "NT$15,236",
-          "summary": "評分 9.0・車站步行3分・免費取消至3/4",
+          "price": "NT$16,947",
+          "summary": "已選方案：雙人房×2＋早餐3晚（使用者12/21確認價）",
           "link": "https://www.booking.com/hotel/jp/vuiainjing-du-yi-ba-tiao-kou.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day1.jpg"
-        },
-        {
-          "name": "大和 ROYNET 京都四條烏丸",
-          "price": "NT$15,825",
-          "summary": "評分 8.5・四條站1分・免費取消至3/4",
-          "link": "https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day1.jpg"
-        },
-        {
-          "name": "三井花園飯店京都四條",
-          "price": "NT$18,569",
-          "summary": "評分 8.7・四條站6分・到店付",
-          "link": "https://www.booking.com/hotel/jp/mitsui-garden-kyoto-shijo.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day1.jpg"
-        },
-        {
-          "name": "ALA HOTEL KYOTO",
-          "price": "NT$20,241",
-          "summary": "評分 9.1・大浴場・取消期限早",
-          "link": "https://www.booking.com/hotel/jp/ala-kyoto.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day1.jpg"
-        },
-        {
-          "name": "KIORI Hotel Takakura",
-          "price": "NT$23,822",
-          "summary": "評分 9.5・23㎡大房間",
-          "link": "https://www.booking.com/hotel/jp/kiori-takakura.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         }
       ]
@@ -524,8 +496,8 @@
     },
     {
       "item": "住宿 6 晚（兩間雙人房 2/2）",
-      "range": "約 NT$7,975（大阪已選＋京都最便宜候選）",
-      "note": "大阪 Elcient 標準雙人間×2＋早餐3晚 NT$16,664（使用者確認價）；京都 Via Inn 候選 NT$15,236。每人約7,975，住宿稅到店另付，尚未訂房"
+      "range": "約 NT$8,403（兩地已選含早餐）",
+      "note": "大阪 Elcient NT$16,664＋京都 Via Inn NT$16,947，皆雙人房×2含早餐3晚（使用者確認價），每人約8,403，住宿稅到店另付，尚未訂房"
     },
     {
       "item": "交通",
@@ -582,7 +554,7 @@
   ],
   "calc": {
     "flight": 15161,
-    "lodgingPerNight": 1330,
+    "lodgingPerNight": 1400,
     "nights": 6,
     "transport": 3000,
     "foodPerDay": 1200,
