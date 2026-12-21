@@ -233,7 +233,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
 
     <section id="flight-options">
       <h2>航班已選定：長榮早班</h2>
-      <div class="transport-facts" aria-label="關西機場到京都交通估算">
+      <div class="transport-facts" aria-label="關西機場交通估算">
         <div><span>入境＋領行李</span><b>預估 45–60 分鐘</b></div>
         <div><span>關西機場 → 大阪市區</span><b>南海／JR 預估 35–65 分鐘</b></div>
         <div><span>班次與優惠票</span><b>回程京都→機場 HARUKA 直達 76–81 分</b></div>
@@ -510,7 +510,7 @@ function download(name,text,type){
 function toMarkdown(){
   var lines=["# "+DATA.meta.title,"",DATA.meta.dates+"｜"+DATA.meta.people+" 人｜每人預算目標 NT$"+DATA.meta.budgetTarget,"",DATA.meta.note,"","## 住宿"];
   DATA.stays.forEach(function(s){lines.push("- "+s.dates+" "+s.area+"："+s.name+"（"+s.nights+" 晚，"+s.type+"，"+s.est+"）");});
-  lines.push("","## 航班已選定：長榮早班（比較紀錄）","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘，約每 30 分鐘一班，優惠票 ¥2,700。");
+  lines.push("","## 航班已選定：長榮早班（比較紀錄）","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
   (DATA.flightOptions||DEFAULT_DATA.flightOptions).forEach(function(o){
     lines.push("","### "+o.choice+"："+o.name+"（"+o.price+o.priceNote+"）","- "+o.flight);
     (o.timeline||[]).forEach(function(t){lines.push("- "+t[0]+" "+t[1]+"："+t[2]);});
