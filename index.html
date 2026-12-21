@@ -197,7 +197,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       <span class="datepill"><i>●</i> 2027.03.02（二）— 03.08（一）</span>
       <div class="verdict">
         <b class="big">長榮早班定案，第一天多玩半天。</b>
-        <p>已選定（尚未訂票）<b>長榮 BR178</b>：2027/3/2 06:30 桃園 → 09:55 關西；回程 <b>BR129</b>：3/8 18:10 關西 → 20:25 桃園。每人約 <b>NT$15,161</b>、4 人 NT$60,643（Google Flights 2026/12/21 查，訂票前請至官網確認）。預算目標仍是每人 <b>NT$35,000</b>（只算機票＋住宿＋交通＋伙食，兩間雙人房 2/2）；住宿候選查價後整趟估算約 NT$33,600，低於目標。門票與和服體驗另列「額外預算」。</p>
+        <p>已選定（尚未訂票）<b>長榮 BR178</b>：2027/3/2 06:30 桃園 → 09:55 關西；回程 <b>BR129</b>：3/8 18:10 關西 → 20:25 桃園。每人約 <b>NT$15,161</b>、4 人 NT$60,643（Google Flights 2026/12/21 查，訂票前請至官網確認）。預算目標仍是每人 <b>NT$35,000</b>（只算機票＋住宿＋交通＋伙食，兩間雙人房 2/2）；住宿定案後整趟估算約 NT$34,500，低於目標。門票與和服體驗另列「額外預算」。</p>
       </div>
     </div>
   </header>
@@ -226,7 +226,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
           <li><b>航班已選定長榮早班、尚未訂票</b>；價格為 Google Flights 2026/12/21 查詢結果，訂票前請至長榮官網確認班表、票價與行李額度。住宿也還沒訂。</li>
           <li>全程 6 晚：大阪 3 晚 → 京都 3 晚，移動只換一次房。</li>
           <li>大阪住<b>難波／心齋橋或梅田</b>一帶，去環球、海遊館方便；京都住<b>京都車站或四條河原町</b>，回程 HARUKA 直達機場。</li>
-          <li>房型是<b>兩間雙人房（2/2）</b>舒適商旅：候選每間每晚約 NT$2,142–3,970（Booking.com 12/21 新日期查），最便宜組合每人 6 晚約 NT$7,022。</li>
+          <li>房型是<b>兩間雙人房（2/2）</b>舒適商旅：候選每間每晚約 NT$2,142–3,970（Booking.com 12/21 新日期查），大阪已選含早餐＋京都最便宜候選，每人 6 晚約 NT$7,975。</li>
         </ul>
       </div>
     </section>
@@ -240,7 +240,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       </div>
       <div class="flight-grid" id="flightOptions"></div>
       <div class="note">
-        <b>已定案：選長榮早班。</b>09:55 落地、預估約 11:30 到大阪飯店，第一天下午就能逛大阪城。代價是每人比星宇晚班貴約 NT$3,182；住宿查價後整趟估算約 NT$33,600，低於三萬五目標。下方保留三個方案的比較紀錄；抵達時刻皆為預估。
+        <b>已定案：選長榮早班。</b>09:55 落地、預估約 11:30 到大阪飯店，第一天下午就能逛大阪城。代價是每人比星宇晚班貴約 NT$3,182；住宿查價後整趟估算約 NT$34,500，低於三萬五目標。下方保留三個方案的比較紀錄；抵達時刻皆為預估。
       </div>
       <p class="muted">航班與價格：2027/3/2 去、3/8 回，4 人經濟艙，Google Flights 2026/12/21 查詢；已選定但尚未訂票，價格、班表與行李額度以訂票時長榮官網為準。</p>
     </section>
@@ -289,7 +289,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       </div>
 
       <div class="note green">
-        <b>住宿查價後已達標：</b>最便宜組合每人住宿約 NT$7,022，整趟估算約 NT$33,600，低於三萬五目標，伙食不用擠。
+        <b>住宿查價後已達標：</b>大阪已選含早餐後每人住宿約 NT$7,975，整趟估算約 NT$34,500，低於三萬五目標，伙食不用擠。
       </div>
 
       <div class="card" style="margin-top:18px">
@@ -420,7 +420,7 @@ function render(){
     DATA.budget.map(function(b){
       return "<tr><td><b>"+esc(b.item)+"</b><br><span class='muted'>"+esc(b.note)+"</span></td><td class='r'>"+esc(b.range)+"</td></tr>";
     }).join("")+
-    "<tr class='total'><td>合計（住宿查價後估算，低於三萬五目標）</td><td class='r'>約 NT$33,600</td></tr>";
+    "<tr class='total'><td>合計（住宿查價後估算，低於三萬五目標）</td><td class='r'>約 NT$34,500</td></tr>";
   document.getElementById("extraTable").innerHTML =
     "<tr><th>項目（每人）</th><th class='r'>估算</th></tr>"+
     DATA.extras.map(function(b){
