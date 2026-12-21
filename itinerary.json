@@ -174,41 +174,41 @@
       "name": "住宿候選（尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "候選名單沿用，價格為原日期查詢，換日期後待重查（Booking.com）",
+      "est": "Booking.com 12/21 以新日期重查，2間3晚總價，住宿稅到店另付",
       "candidates": [
         {
           "name": "Hotel Elcient Osaka Umeda",
-          "price": "NT$12,997",
-          "summary": "評分 8.8・梅田・免費取消至3/4",
+          "price": "NT$12,853",
+          "summary": "評分 8.8・梅田・免費取消至3/1",
           "link": "https://www.booking.com/hotel/jp/hotel-elcient-osaka.zh-tw.html",
           "img": "assets/day5.jpg"
         },
         {
           "name": "Hotel Vista Osaka Namba",
-          "price": "NT$16,738",
-          "summary": "評分 8.6・道頓堀旁・雙床",
+          "price": "NT$14,370",
+          "summary": "評分 8.6・道頓堀旁・雙床・取消至2/23",
           "link": "https://www.booking.com/hotel/jp/vista-osaka-namba.zh-tw.html",
           "img": "assets/day5.jpg"
         },
         {
-          "name": "GRIDS PREMIUM HOTEL OSAKA NAMBA",
-          "price": "NT$16,993",
-          "summary": "評分 8.7・難波站4分・雙床",
-          "link": "https://www.booking.com/hotel/jp/grids-premium-osaka-namba.zh-tw.html",
+          "name": "Via Inn Prime Shinsaibashi Yotsubashi",
+          "price": "NT$16,075",
+          "summary": "評分 9.1・心齋橋・免費取消至3/1",
+          "link": "https://www.booking.com/hotel/jp/via-inn-shinsaibashi-yotsubashi.zh-tw.html",
           "img": "assets/day5.jpg"
         },
         {
           "name": "Fairfield by Marriott Osaka Namba",
-          "price": "NT$21,650",
+          "price": "NT$19,426",
           "summary": "評分 8.9・21㎡雙床・到店付",
           "link": "https://www.booking.com/hotel/jp/fairfield-by-marriott-osaka-namba.zh-tw.html",
           "img": "assets/day5.jpg"
         },
         {
-          "name": "Via Inn Prime Shinsaibashi Yotsubashi",
-          "price": "NT$21,840",
-          "summary": "評分 9.1・心齋橋・四橋站3分",
-          "link": "https://www.booking.com/hotel/jp/via-inn-shinsaibashi-yotsubashi.zh-tw.html",
+          "name": "GRIDS PREMIUM HOTEL OSAKA NAMBA",
+          "price": "NT$20,479",
+          "summary": "評分 8.7・難波站4分・到店付",
+          "link": "https://www.booking.com/hotel/jp/grids-premium-osaka-namba.zh-tw.html",
           "img": "assets/day5.jpg"
         }
       ]
@@ -219,41 +219,41 @@
       "name": "住宿候選（尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "候選名單沿用，價格為原日期查詢，換日期後待重查（Booking.com）",
+      "est": "Booking.com 12/21 以新日期重查，2間3晚總價，住宿稅到店另付",
       "candidates": [
         {
           "name": "Via Inn Prime 京都車站八條口",
-          "price": "NT$12,853",
-          "summary": "評分 9.0・車站步行3分・免費取消至3/1",
+          "price": "NT$15,236",
+          "summary": "評分 9.0・車站步行3分・免費取消至3/4",
           "link": "https://www.booking.com/hotel/jp/vuiainjing-du-yi-ba-tiao-kou.zh-tw.html",
           "img": "assets/day1.jpg"
         },
         {
-          "name": "三井花園飯店京都四條",
-          "price": "NT$13,618",
-          "summary": "評分 8.7・四條站6分・到店付款",
-          "link": "https://www.booking.com/hotel/jp/mitsui-garden-kyoto-shijo.zh-tw.html",
-          "img": "assets/day1.jpg"
-        },
-        {
           "name": "大和 ROYNET 京都四條烏丸",
-          "price": "NT$13,293",
-          "summary": "評分 8.5・四條站1分・大床房",
+          "price": "NT$15,825",
+          "summary": "評分 8.5・四條站1分・免費取消至3/4",
           "link": "https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.zh-tw.html",
           "img": "assets/day1.jpg"
         },
         {
-          "name": "KIORI Hotel Takakura",
-          "price": "NT$15,394",
-          "summary": "評分 9.5・23㎡大房間",
-          "link": "https://www.booking.com/hotel/jp/kiori-takakura.zh-tw.html",
+          "name": "三井花園飯店京都四條",
+          "price": "NT$18,569",
+          "summary": "評分 8.7・四條站6分・到店付",
+          "link": "https://www.booking.com/hotel/jp/mitsui-garden-kyoto-shijo.zh-tw.html",
           "img": "assets/day1.jpg"
         },
         {
           "name": "ALA HOTEL KYOTO",
-          "price": "NT$16,074",
+          "price": "NT$20,241",
           "summary": "評分 9.1・大浴場・取消期限早",
           "link": "https://www.booking.com/hotel/jp/ala-kyoto.zh-tw.html",
+          "img": "assets/day1.jpg"
+        },
+        {
+          "name": "KIORI Hotel Takakura",
+          "price": "NT$23,822",
+          "summary": "評分 9.5・23㎡大房間",
+          "link": "https://www.booking.com/hotel/jp/kiori-takakura.zh-tw.html",
           "img": "assets/day1.jpg"
         }
       ]
@@ -567,8 +567,8 @@
     },
     {
       "item": "住宿 6 晚（兩間雙人房 2/2）",
-      "range": "約 NT$6,463–7,589（候選組合）",
-      "note": "Booking.com 2026/12/21 查：最便宜組合 Via Inn京都＋Elcient梅田 每人約6,463；三井花園＋Vista難波 每人約7,589。住宿稅到店另付，尚未訂房"
+      "range": "約 NT$7,022–7,402（候選組合）",
+      "note": "Booking.com 2026/12/21 新日期查：最便宜 Elcient梅田＋Via Inn京都 每人約7,022；Vista難波＋Via Inn京都 每人約7,402。住宿稅到店另付，尚未訂房"
     },
     {
       "item": "交通",
@@ -625,7 +625,7 @@
   ],
   "calc": {
     "flight": 15161,
-    "lodgingPerNight": 1100,
+    "lodgingPerNight": 1200,
     "nights": 6,
     "transport": 3000,
     "foodPerDay": 1200,
