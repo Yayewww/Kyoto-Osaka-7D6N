@@ -170,35 +170,35 @@
           "name": "Hotel Elcient Osaka Umeda",
           "price": "NT$12,853",
           "summary": "評分 8.8・梅田・免費取消至3/1",
-          "link": "https://www.booking.com/hotel/jp/hotel-elcient-osaka.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/hotel-elcient-osaka.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         },
         {
           "name": "Hotel Vista Osaka Namba",
           "price": "NT$14,370",
           "summary": "評分 8.6・道頓堀旁・雙床・取消至2/23",
-          "link": "https://www.booking.com/hotel/jp/vista-osaka-namba.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/vista-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         },
         {
           "name": "Via Inn Prime Shinsaibashi Yotsubashi",
           "price": "NT$16,075",
           "summary": "評分 9.1・心齋橋・免費取消至3/1",
-          "link": "https://www.booking.com/hotel/jp/via-inn-shinsaibashi-yotsubashi.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/via-inn-shinsaibashi-yotsubashi.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         },
         {
           "name": "Fairfield by Marriott Osaka Namba",
           "price": "NT$19,426",
           "summary": "評分 8.9・21㎡雙床・到店付",
-          "link": "https://www.booking.com/hotel/jp/fairfield-by-marriott-osaka-namba.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/fairfield-by-marriott-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         },
         {
           "name": "GRIDS PREMIUM HOTEL OSAKA NAMBA",
           "price": "NT$20,479",
           "summary": "評分 8.7・難波站4分・到店付",
-          "link": "https://www.booking.com/hotel/jp/grids-premium-osaka-namba.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/grids-premium-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         }
       ]
@@ -215,35 +215,35 @@
           "name": "Via Inn Prime 京都車站八條口",
           "price": "NT$15,236",
           "summary": "評分 9.0・車站步行3分・免費取消至3/4",
-          "link": "https://www.booking.com/hotel/jp/vuiainjing-du-yi-ba-tiao-kou.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/vuiainjing-du-yi-ba-tiao-kou.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         },
         {
           "name": "大和 ROYNET 京都四條烏丸",
           "price": "NT$15,825",
           "summary": "評分 8.5・四條站1分・免費取消至3/4",
-          "link": "https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         },
         {
           "name": "三井花園飯店京都四條",
           "price": "NT$18,569",
           "summary": "評分 8.7・四條站6分・到店付",
-          "link": "https://www.booking.com/hotel/jp/mitsui-garden-kyoto-shijo.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/mitsui-garden-kyoto-shijo.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         },
         {
           "name": "ALA HOTEL KYOTO",
           "price": "NT$20,241",
           "summary": "評分 9.1・大浴場・取消期限早",
-          "link": "https://www.booking.com/hotel/jp/ala-kyoto.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/ala-kyoto.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         },
         {
           "name": "KIORI Hotel Takakura",
           "price": "NT$23,822",
           "summary": "評分 9.5・23㎡大房間",
-          "link": "https://www.booking.com/hotel/jp/kiori-takakura.zh-tw.html",
+          "link": "https://www.booking.com/hotel/jp/kiori-takakura.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg"
         }
       ]
