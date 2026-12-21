@@ -179,6 +179,12 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
   table{font-size:.9rem}
   .hero{padding:38px 18px 34px}
 }
+.stay-group{margin:14px 0}.stay-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:8px}
+.stay-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.stay-card{display:block;border:1px solid var(--line,#ddd);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.stay-card img{width:100%;height:90px;object-fit:cover;display:block}
+.stay-body{display:flex;flex-direction:column;gap:2px;padding:8px 10px;font-size:.9em}
+.stay-price{font-weight:700;color:var(--red,#c0392b)}
 </style>
 </head>
 <body>
@@ -215,7 +221,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       <div class="grid2" id="overviewCards"></div>
       <div class="card" style="margin-top:18px">
         <h3 class="serif" style="margin-top:0">住宿總覽表</h3>
-        <div style="overflow-x:auto"><table id="stayTable"></table></div>
+        <div id="stayCards"></div>
         <ul style="margin:14px 0 0;padding-left:1.2em">
           <li><b>航班已選定長榮早班、尚未訂票</b>；價格為 Google Flights 2026/12/21 查詢結果，訂票前請至長榮官網確認班表、票價與行李額度。住宿也還沒訂。</li>
           <li>全程 6 晚：京都 3 晚 → 大阪 3 晚，移動只換一次房。</li>
@@ -370,11 +376,17 @@ function render(){
       f.rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+
       '<p class="muted">'+esc(f.note)+'</p></div>';
   }).join("");
-  document.getElementById("stayTable").innerHTML =
-    "<tr><th>日期</th><th>地區</th><th>住宿</th><th>房型</th><th class='r'>晚數</th></tr>"+
-    DATA.stays.map(function(s){
-      return "<tr><td><b>"+esc(s.dates)+"</b></td><td>"+esc(s.area)+"</td><td>"+esc(s.name)+"<br><span class='muted'>"+esc(s.est)+"</span></td><td>"+esc(s.type)+"</td><td class='r'>"+esc(s.nights)+" 晚</td></tr>";
+  document.getElementById("stayCards").innerHTML = DATA.stays.map(function(s){
+    var cards=(s.candidates||[]).map(function(c){
+      return '<a class="stay-card" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+
+        (c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':"")+
+        '<div class="stay-body"><b>'+esc(c.name)+'</b><span class="stay-price">'+esc(c.price)+'</span>'+
+        '<span class="muted">'+esc(c.summary)+'</span></div></a>';
     }).join("");
+    return '<div class="stay-group"><div class="stay-head"><b>'+esc(s.dates)+' '+esc(s.area)+'</b>'+
+      '<span class="muted">'+esc(s.type)+'・'+esc(s.nights)+' 晚・'+esc(s.est)+'</span></div>'+
+      '<div class="stay-grid">'+cards+'</div></div>';
+  }).join("");
   // flight options
   var flightOptions = DATA.flightOptions || DEFAULT_DATA.flightOptions;
   document.getElementById("flightOptions").innerHTML = flightOptions.map(function(o){
