@@ -156,44 +156,16 @@
     {
       "dates": "3/2 – 3/5",
       "area": "大阪",
-      "name": "住宿候選（尚未訂）",
+      "name": "Hotel Elcient Osaka Umeda（已選，尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "Booking.com 12/21 以新日期重查，2間3晚總價，住宿稅到店另付",
+      "est": "標準雙人間×2＋早餐3晚 NT$16,664，住宿稅到店另付",
       "candidates": [
         {
           "name": "Hotel Elcient Osaka Umeda",
-          "price": "NT$12,853",
-          "summary": "評分 8.8・梅田・免費取消至3/1",
+          "price": "NT$16,664",
+          "summary": "已選方案：標準雙人間×2＋早餐3晚（使用者12/21確認價）",
           "link": "https://www.booking.com/hotel/jp/hotel-elcient-osaka.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day5.jpg"
-        },
-        {
-          "name": "Hotel Vista Osaka Namba",
-          "price": "NT$14,370",
-          "summary": "評分 8.6・道頓堀旁・雙床・取消至2/23",
-          "link": "https://www.booking.com/hotel/jp/vista-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day5.jpg"
-        },
-        {
-          "name": "Via Inn Prime Shinsaibashi Yotsubashi",
-          "price": "NT$16,075",
-          "summary": "評分 9.1・心齋橋・免費取消至3/1",
-          "link": "https://www.booking.com/hotel/jp/via-inn-shinsaibashi-yotsubashi.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day5.jpg"
-        },
-        {
-          "name": "Fairfield by Marriott Osaka Namba",
-          "price": "NT$19,426",
-          "summary": "評分 8.9・21㎡雙床・到店付",
-          "link": "https://www.booking.com/hotel/jp/fairfield-by-marriott-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
-          "img": "assets/day5.jpg"
-        },
-        {
-          "name": "GRIDS PREMIUM HOTEL OSAKA NAMBA",
-          "price": "NT$20,479",
-          "summary": "評分 8.7・難波站4分・到店付",
-          "link": "https://www.booking.com/hotel/jp/grids-premium-osaka-namba.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg"
         }
       ]
@@ -552,8 +524,8 @@
     },
     {
       "item": "住宿 6 晚（兩間雙人房 2/2）",
-      "range": "約 NT$7,022–7,402（候選組合）",
-      "note": "Booking.com 2026/12/21 新日期查：最便宜 Elcient梅田＋Via Inn京都 每人約7,022；Vista難波＋Via Inn京都 每人約7,402。住宿稅到店另付，尚未訂房"
+      "range": "約 NT$7,975（大阪已選＋京都最便宜候選）",
+      "note": "大阪 Elcient 標準雙人間×2＋早餐3晚 NT$16,664（使用者確認價）；京都 Via Inn 候選 NT$15,236。每人約7,975，住宿稅到店另付，尚未訂房"
     },
     {
       "item": "交通",
@@ -610,7 +582,7 @@
   ],
   "calc": {
     "flight": 15161,
-    "lodgingPerNight": 1200,
+    "lodgingPerNight": 1330,
     "nights": 6,
     "transport": 3000,
     "foodPerDay": 1200,
