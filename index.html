@@ -398,7 +398,7 @@ function render(){
     DATA.budget.map(function(b){
       return "<tr><td><b>"+esc(b.item)+"</b><br><span class='muted'>"+esc(b.note)+"</span></td><td class='r'>"+esc(b.range)+"</td></tr>";
     }).join("")+
-    "<tr class='total'><td>合計（估算，約壓在三萬五目標上）</td><td class='r'>約 NT$35,000</td></tr>";
+    "<tr class='total'><td>合計（含保險與網路，餐費可調整補差）</td><td class='r'>約 NT$36,000</td></tr>";
   document.getElementById("extraTable").innerHTML =
     "<tr><th>項目（每人）</th><th class='r'>估算</th></tr>"+
     DATA.extras.map(function(b){
