@@ -8,7 +8,7 @@
   },
   "flights": [
     {
-      "label": "去程・已選定（尚未訂票）",
+      "label": "去程",
       "route": "桃園 → 關西機場（KIX）",
       "rows": [
         [
@@ -20,10 +20,10 @@
           "約 11:30"
         ]
       ],
-      "note": "尚未訂票，訂票前官網確認。"
+      "note": ""
     },
     {
-      "label": "回程・已選定（尚未訂票）",
+      "label": "回程",
       "route": "關西機場（KIX）→ 桃園",
       "rows": [
         [
@@ -155,12 +155,12 @@
       "name": "Hotel Elcient Osaka Umeda（已選，尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "標準雙人間×2＋早餐3晚 NT$16,664，住宿稅到店另付",
+      "est": "",
       "candidates": [
         {
           "name": "Hotel Elcient Osaka Umeda",
           "price": "NT$16,664",
-          "summary": "已選方案：標準雙人間×2＋早餐3晚（使用者12/21確認價）",
+          "summary": "已選方案：標準雙人間×2＋早餐3晚，住宿稅到店另付",
           "link": "https://www.booking.com/hotel/jp/hotel-elcient-osaka.zh-tw.html?checkin=2027-03-02&checkout=2027-03-05&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day5.jpg",
           "details": [
@@ -230,12 +230,12 @@
       "name": "Via Inn Prime Kyotoeki Hachijoguchi（已選，尚未訂）",
       "nights": 3,
       "type": "兩間雙人房（2/2）",
-      "est": "雙人房×2＋早餐3晚 NT$16,947，住宿稅到店另付",
+      "est": "",
       "candidates": [
         {
           "name": "Via Inn Prime 京都車站八條口",
           "price": "NT$16,947",
-          "summary": "已選方案：雙人房×2＋早餐3晚（使用者12/21確認價）",
+          "summary": "已選方案：雙人房×2＋早餐3晚，住宿稅到店另付",
           "link": "https://www.booking.com/hotel/jp/vuiainjing-du-yi-ba-tiao-kou.zh-tw.html?checkin=2027-03-05&checkout=2027-03-08&group_adults=4&no_rooms=2&group_children=0&selected_currency=TWD",
           "img": "assets/day1.jpg",
           "details": [
