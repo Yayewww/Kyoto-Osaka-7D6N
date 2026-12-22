@@ -185,6 +185,12 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
 .stay-card img{width:100%;height:90px;object-fit:cover;display:block}
 .stay-body{display:flex;flex-direction:column;gap:2px;padding:8px 10px;font-size:.9em}
 .stay-price{font-weight:700;color:var(--red,#c0392b)}
+.stay-link{display:block;text-decoration:none;color:inherit}
+.stay-details{border-top:1px solid var(--line,#ddd);padding:6px 10px;font-size:.88em}
+.stay-details summary{cursor:pointer;font-weight:700;padding:2px 0}
+.stay-details dl{display:grid;grid-template-columns:84px 1fr;gap:3px 8px;margin:8px 0 4px}
+.stay-details dt{font-weight:700;color:var(--muted,#666)}
+.stay-details dd{margin:0}
 </style>
 </head>
 <body>
@@ -379,10 +385,12 @@ function render(){
   }).join("");
   document.getElementById("stayCards").innerHTML = DATA.stays.map(function(s){
     var cards=(s.candidates||[]).map(function(c){
-      return '<a class="stay-card" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+
+      var det=(c.details&&c.details.length)?'<details class="stay-details"><summary>詳細資訊</summary><dl>'+
+        c.details.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join("")+'</dl></details>':"";
+      return '<div class="stay-card"><a class="stay-link" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+
         (c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':"")+
         '<div class="stay-body"><b>'+esc(c.name)+'</b><span class="stay-price">'+esc(c.price)+'</span>'+
-        '<span class="muted">'+esc(c.summary)+'</span></div></a>';
+        '<span class="muted">'+esc(c.summary)+'</span></div></a>'+det+'</div>';
     }).join("");
     return '<div class="stay-group"><div class="stay-head"><b>'+esc(s.dates)+' '+esc(s.area)+'</b>'+
       '<span class="muted">'+esc(s.type)+'・'+esc(s.nights)+' 晚・'+esc(s.est)+'</span></div>'+
