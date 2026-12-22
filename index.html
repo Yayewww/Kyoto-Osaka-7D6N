@@ -274,35 +274,6 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
         <p class="muted">估算基準：2026/12/21 整理之行情區間，非即時報價。實際金額以訂票當下為準；三月是櫻花季前緣，機票住宿越晚訂越貴。</p>
       </div>
 
-      <div class="card" style="margin-top:18px">
-        <h3 class="serif" style="margin-top:0">預算計算器</h3>
-        <div class="presets">
-          <button class="btn ghost" data-preset="save">擠壓版（接近打平）</button>
-          <button class="btn ghost" data-preset="std">標準版（已選早班）</button>
-          <button class="btn ghost" data-preset="twin">舒適版</button>
-        </div>
-        <div class="calc">
-          <div id="calcFields"></div>
-          <div class="totalbox" id="totalBox">
-            <div class="lab">每人總額（估算）</div>
-            <div class="amt" id="totalAmt">—</div>
-            <div class="bar"><i id="totalBar"></i></div>
-            <div id="totalRows"></div>
-            <p id="totalVerdict" style="margin:12px 0 0;font-weight:700"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3 class="serif" style="margin-top:0">台幣日幣換算</h3>
-        <div class="fx">
-          <div><label for="jpy">日幣 ¥</label><input id="jpy" type="number" value="10000" min="0"></div>
-          <div style="font-size:1.3rem;padding-bottom:6px">⇄</div>
-          <div><label for="twd">台幣 NT$</label><input id="twd" type="number" min="0"></div>
-          <div><label for="rate">匯率（1 日圓 = ? 台幣）</label><input id="rate" type="number" value="0.212" step="0.001" min="0"></div>
-        </div>
-        <p class="muted">匯率欄是預設試算值，請依當日銀行匯率自行調整。</p>
-      </div>
     </section>
 
     <section id="extras">
@@ -433,75 +404,7 @@ function render(){
     DATA.extras.map(function(b){
       return "<tr><td><b>"+esc(b.item)+"</b>"+(b.note?"<br><span class='muted'>"+esc(b.note)+"</span>":"")+"</td><td class='r'>"+esc(b.range)+"</td></tr>";
     }).join("");
-  buildCalc();
 }
-
-/* calculator */
-var FIELDS=[
-  {key:"flight", label:"機票（來回含行李）", min:8000, max:18000, step:100, hint:"已選長榮早班"},
-  {key:"lodgingPerNight", label:"住宿（每人每晚 × 6 晚）", min:500, max:2600, step:50, hint:"已定案兩間含早餐，每人每晚約 NT$1,400"},
-  {key:"transport", label:"交通（全程）", min:1500, max:6000, step:100, hint:"HARUKA＋市區交通＋機場往返"},
-  {key:"foodPerDay", label:"伙食（每天 × 7 天）", min:600, max:2600, step:50, hint:"每天約 NT$1,200，吃得不錯"}
-];
-function buildCalc(){
-  document.getElementById("calcFields").innerHTML = FIELDS.map(function(f){
-    return '<div class="field"><label>'+f.label+'<output id="out-'+f.key+'"></output></label>'+
-      '<input type="range" id="in-'+f.key+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+DATA.calc[f.key]+'" aria-label="'+f.label+'">'+
-      '<div class="hint">'+f.hint+'</div></div>';
-  }).join("");
-  FIELDS.forEach(function(f){
-    document.getElementById("in-"+f.key).addEventListener("input",function(e){
-      DATA.calc[f.key]=Number(e.target.value); updateCalc();
-    });
-  });
-  updateCalc();
-}
-function updateCalc(){
-  var c=DATA.calc;
-  FIELDS.forEach(function(f){
-    var el=document.getElementById("in-"+f.key); if(el) el.value=c[f.key];
-    var out=document.getElementById("out-"+f.key); if(out) out.textContent=money(c[f.key]);
-  });
-  var lodging=c.lodgingPerNight*c.nights, food=c.foodPerDay*c.days;
-  var total=c.flight+lodging+c.transport+food;
-  var target=(DATA.meta&&DATA.meta.budgetTarget)||30000;
-  document.getElementById("totalAmt").textContent=money(total);
-  document.getElementById("totalBar").style.width=Math.min(100,total/target*100)+"%";
-  document.getElementById("totalBox").classList.toggle("over",total>target);
-  document.getElementById("totalRows").innerHTML=
-    '<div class="row"><span>機票</span><b>'+money(c.flight)+'</b></div>'+
-    '<div class="row"><span>住宿 '+c.nights+' 晚</span><b>'+money(lodging)+'</b></div>'+
-    '<div class="row"><span>交通</span><b>'+money(c.transport)+'</b></div>'+
-    '<div class="row"><span>伙食 '+c.days+' 天</span><b>'+money(food)+'</b></div>'+
-    '<div class="row"><span>四人合計</span><b>'+money(total*4)+'</b></div>';
-  document.getElementById("totalVerdict").textContent = total<=target
-    ? "✓ 在 "+money(target)+" 預算內，還剩 "+money(target-total)+" 的空間。"
-    : "⚠ 比 "+money(target)+" 目標多 "+money(total-target)+"。可考慮換便宜一點的住宿候選或調整伙食。";
-}
-var PRESETS={
-  save:{flight:15161,lodgingPerNight:1700,transport:3000,foodPerDay:1000},
-  std:{flight:15161,lodgingPerNight:2000,transport:3000,foodPerDay:1200},
-  twin:{flight:15161,lodgingPerNight:2300,transport:3500,foodPerDay:1500}
-};
-document.querySelectorAll("[data-preset]").forEach(function(b){
-  b.addEventListener("click",function(){
-    var p=PRESETS[b.getAttribute("data-preset")];
-    Object.keys(p).forEach(function(k){DATA.calc[k]=p[k];});
-    updateCalc();
-  });
-});
-
-/* fx */
-function fx(from){
-  var rate=Number(document.getElementById("rate").value)||0;
-  var jpy=document.getElementById("jpy"), twd=document.getElementById("twd");
-  if(from==="jpy"||from==="rate") twd.value=Math.round((Number(jpy.value)||0)*rate);
-  else jpy.value=rate?Math.round((Number(twd.value)||0)/rate):0;
-}
-["jpy","twd","rate"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",function(){fx(id);});
-});
-fx("jpy");
 
 /* export / import */
 function status(msg,err){
