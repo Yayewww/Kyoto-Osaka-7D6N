@@ -238,7 +238,8 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
         <div><span>關西機場 → 大阪市區</span><b>南海／JR 預估 35–65 分鐘</b></div>
         <div><span>班次與優惠票</span><b>回程京都→機場 HARUKA 直達 76–81 分</b></div>
       </div>
-      <div class="flight-grid" id="flightOptions"></div>
+      <h3 class="serif">去程選項</h3><div class="flight-grid" id="flightOptions"></div>
+      <h3 class="serif">回程選項（3/8）</h3><div class="flight-grid" id="returnOptions"></div>
       <div class="note">
         <b>已定案：選長榮早班。</b>09:55 落地、預估約 11:30 到大阪飯店，第一天下午就能逛大阪城。代價是每人比星宇晚班貴約 NT$3,182；住宿查價後整趟估算約 NT$35,000，低於三萬五目標。下方保留三個方案的比較紀錄；抵達時刻皆為預估。
       </div>
@@ -389,13 +390,15 @@ function render(){
   }).join("");
   // flight options
   var flightOptions = DATA.flightOptions || DEFAULT_DATA.flightOptions;
-  document.getElementById("flightOptions").innerHTML = flightOptions.map(function(o){
+  function flightCard(o){
     return '<article class="flight-option '+esc(o.tone||"")+(o.selected?' selected':'')+'">'+(o.selected?'<span class="selected-badge">✓ 已選定（尚未訂票）</span>':'')+'<div class="choice">'+esc(o.choice)+'</div><h3>'+esc(o.name)+'</h3>'+
       '<div class="flight-no">'+esc(o.flight)+'</div><div class="flight-price">'+esc(o.price)+' <small>'+esc(o.priceNote)+'</small></div>'+
       '<ol class="timeline">'+(o.timeline||[]).map(function(t){
         return '<li><time>'+esc(t[0])+'</time><i aria-hidden="true"></i><div><b>'+esc(t[1])+'</b><br><span>'+esc(t[2])+'</span></div></li>';
       }).join("")+'</ol><p class="verdict-line">'+esc(o.verdict)+'</p></article>';
-  }).join("");
+  }
+  document.getElementById("flightOptions").innerHTML = flightOptions.map(flightCard).join("");
+  document.getElementById("returnOptions").innerHTML = (DATA.returnOptions||[]).map(flightCard).join("");
   // route
   document.getElementById("routeFlow").innerHTML = DATA.route.map(function(s,i){
     var h='<div class="stop" style="background:'+esc(s.color||"#1d2f45")+'"><b>'+esc(s.name)+'</b><span>'+esc(s.sub)+'</span></div>';
@@ -530,7 +533,7 @@ function toMarkdown(){
 function aiPrompt(){
   return "你是一位旅遊行程編輯。以下是我們 4 人京都大阪旅遊的結構化行程 JSON。"+
     "請依照我的修改需求調整內容，並「只回傳修改後的完整 JSON」（不要加說明文字、不要用 markdown code fence 包住），"+
-    "保持相同欄位結構（meta / flights / flightOptions / stays / route / days / budget / extras / calc），"+
+    "保持相同欄位結構（meta / flights / flightOptions / returnOptions / stays / route / days / budget / extras / calc），"+
     "flightOptions 每個方案要有 choice、name、flight、price、priceNote、timeline、verdict；"+
     "days 每天要有 date、dow、title、tag、spots（time、name、desc、travel、map），travel 請標每個移動段落的預估交通時間。"+
     "預算只算機票＋住宿＋交通＋伙食，目標每人 NT$35,000 左右，門票體驗放 extras。航班已選定長榮早班 BR178＋回程 BR129（每人約 NT$15,161，尚未訂票），不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
