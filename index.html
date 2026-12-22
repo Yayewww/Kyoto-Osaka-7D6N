@@ -191,6 +191,16 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
 .stay-details dl{display:grid;grid-template-columns:84px 1fr;gap:3px 8px;margin:8px 0 4px}
 .stay-details dt{font-weight:700;color:var(--muted,#666)}
 .stay-details dd{margin:0}
+.stay-grid{grid-template-columns:1fr;max-width:640px}
+.stay-card{background:#fff;color:#222}
+.stay-link{display:flex;align-items:stretch}
+.stay-link img{width:200px;height:auto;min-height:120px;flex:none}
+.stay-body{color:#222;justify-content:center}
+.stay-sum{color:#555}
+.stay-details{background:#fff;color:#222;border:1px solid var(--line,#ddd);border-radius:12px;margin-top:10px;padding:10px 14px;max-width:640px}
+.stay-details dt{color:#8a5a00}
+.stay-details dd{color:#222}
+@media(max-width:560px){.stay-link{flex-direction:column}.stay-link img{width:100%;height:140px}}
 </style>
 </head>
 <body>
@@ -379,16 +389,18 @@ function render(){
   }).join("");
   document.getElementById("stayCards").innerHTML = DATA.stays.map(function(s){
     var cards=(s.candidates||[]).map(function(c){
-      var det=(c.details&&c.details.length)?'<details class="stay-details"><summary>詳細資訊</summary><dl>'+
-        c.details.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join("")+'</dl></details>':"";
       return '<div class="stay-card"><a class="stay-link" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+
         (c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':"")+
         '<div class="stay-body"><b>'+esc(c.name)+'</b><span class="stay-price">'+esc(c.price)+'</span>'+
-        '<span class="muted">'+esc(c.summary)+'</span></div></a>'+det+'</div>';
+        '<span class="stay-sum">'+esc(c.summary)+'</span></div></a></div>';
+    }).join("");
+    var dets=(s.candidates||[]).filter(function(c){return c.details&&c.details.length;}).map(function(c){
+      return '<details class="stay-details"><summary>'+esc(c.name)+' 詳細資訊</summary><dl>'+
+        c.details.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join("")+'</dl></details>';
     }).join("");
     return '<div class="stay-group"><div class="stay-head"><b>'+esc(s.dates)+' '+esc(s.area)+'</b>'+
-      '<span class="muted">'+esc(s.type)+'・'+esc(s.nights)+' 晚・'+esc(s.est)+'</span></div>'+
-      '<div class="stay-grid">'+cards+'</div></div>';
+      '<span class="muted">'+esc(s.type)+'・'+esc(s.nights)+' 晚</span></div>'+
+      '<div class="stay-grid">'+cards+'</div>'+dets+'</div>';
   }).join("");
   // flight options
   var flightOptions = DATA.flightOptions || DEFAULT_DATA.flightOptions;
