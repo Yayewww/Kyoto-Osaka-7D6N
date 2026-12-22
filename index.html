@@ -225,7 +225,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     <a href="#route">七日路線</a>
     <div class="sec" style="padding:0 8px">逐日行程</div>
     <div class="days" id="tocDays"></div>
-    <a href="#budget">預算・三萬五試算</a>
+    <a href="#budget">預算試算</a>
     <a href="#extras">額外預算（門票體驗）</a>
     <a href="#share">分享給 AI 編輯</a>
     <a href="#links">實用連結</a>
@@ -267,9 +267,9 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     </section>
 
     <section id="budget">
-      <h2>預算・三萬五試算</h2>
+      <h2>預算試算</h2>
       <div class="card">
-        <h3 class="serif" style="margin-top:0">每人花費明細（只算機票＋住宿＋交通＋伙食）</h3>
+        <h3 class="serif" style="margin-top:0">每人花費明細（機票＋住宿＋交通＋伙食＋保險＋網路）</h3>
         <div style="overflow-x:auto"><table id="budgetTable"></table></div>
         <p class="muted">估算基準：2026/12/21 整理之行情區間，非即時報價。實際金額以訂票當下為準；三月是櫻花季前緣，機票住宿越晚訂越貴。</p>
       </div>
@@ -277,7 +277,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     </section>
 
     <section id="extras">
-      <h2>額外預算（不算進三萬五）</h2>
+      <h2>額外預算（門票體驗另計）</h2>
       <div class="card">
         <div style="overflow-x:auto"><table id="extraTable"></table></div>
         <p class="muted">門票、體驗與購物另外準備。金額為估算區間（2026/12/21 整理），環球影城票價依日期浮動，快速通關價格差異大，購買前請查官網。</p>
@@ -431,7 +431,7 @@ function toMarkdown(){
     lines.push("","### "+d.date+"（"+d.dow+"）"+d.title);
     d.spots.forEach(function(sp){lines.push("- **"+sp.time+" "+sp.name+"**："+sp.desc+(sp.travel?"（交通預估："+sp.travel+"）":""));});
   });
-  lines.push("","## 預算（每人，只算機票住宿交通伙食）");
+  lines.push("","## 預算（每人，含機票住宿交通伙食保險網路）");
   DATA.budget.forEach(function(b){lines.push("- "+b.item+"："+b.range+"（"+b.note+"）");});
   lines.push("","## 額外預算（門票體驗，另計）");
   DATA.extras.forEach(function(b){lines.push("- "+b.item+"："+b.range);});
@@ -443,7 +443,7 @@ function aiPrompt(){
     "保持相同欄位結構（meta / flights / flightOptions / returnOptions / stays / route / days / budget / extras / calc），"+
     "flightOptions 每個方案要有 choice、name、flight、price、priceNote、timeline、verdict；"+
     "days 每天要有 date、dow、title、tag、spots（time、name、desc、travel、map），travel 請標每個移動段落的預估交通時間。"+
-    "預算只算機票＋住宿＋交通＋伙食，目標每人 NT$35,000 左右，門票體驗放 extras。航班已選定長榮早班 BR178＋回程 BR129（每人約 NT$15,161，尚未訂票），不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
+    "預算含機票＋住宿＋交通＋伙食＋旅遊保險＋行動網路，合計約 NT$36,000（原目標三萬五，超出部分餐費可調整補差），門票體驗放 extras。航班已選定長榮早班 BR178＋回程 BR129（每人約 NT$15,161，尚未訂票），不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
     "我的修改需求：（在這裡寫你想改什麼，例如嵐山改伏見稻荷）\n\n"+
     JSON.stringify(DATA,null,2);
 }
