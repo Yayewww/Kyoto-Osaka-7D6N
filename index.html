@@ -213,7 +213,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       <span class="datepill"><i>●</i> 2027.03.02（二）— 03.08（一）</span>
       <div class="verdict">
         <b class="big">機票已訂好。</b>
-        <p>先大阪 3 晚、再京都 3 晚，環球影城排平日 3/3。航班與住宿已選定、尚未訂，細節見下方總覽，預算見預算區。</p>
+        <p>先大阪 3 晚、再京都 3 晚，環球影城排平日 3/3。航班已訂票、住宿已選定尚未訂房，細節見下方總覽，預算見預算區。</p>
       </div>
     </div>
   </header>
@@ -245,7 +245,6 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       <h2>航班已訂票</h2>
       <div class="note">
         <b>已訂票：去程 BR132（08:20–11:55）＋回程 BR131（12:55–15:05）。</b></div>
-      <p class="muted">航班與價格：2027/3/2 去、3/8 回，4 人經濟艙，Google Flights 2026/12/21 查詢；已選定但尚未訂票，價格、班表與行李額度以訂票時長榮官網為準。</p>
     </section>
 
     <section id="route">
@@ -266,9 +265,9 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     <section id="budget">
       <h2>預算試算</h2>
       <div class="card">
-        <h3 class="serif" style="margin-top:0">每人花費明細（機票＋住宿＋交通＋伙食＋保險＋網路）</h3>
+        <h3 class="serif" style="margin-top:0">每人花費明細（機票＋住宿＋交通＋伙食＋保險＋網路＋住宿稅）</h3>
         <div style="overflow-x:auto"><table id="budgetTable"></table></div>
-        <p class="muted">估算基準：2026/12/21 整理之行情區間，非即時報價。實際金額以訂票當下為準；三月是櫻花季前緣，機票住宿越晚訂越貴。</p>
+        <p class="muted">機票為已訂實際價；住宿為已選方案價（尚未訂房）；其餘為估算區間，實際以訂購當下為準。</p>
       </div>
 
     </section>
@@ -341,7 +340,7 @@ function render(){
   }).join("");
   // overview
   document.getElementById("overviewCards").innerHTML = DATA.flights.map(function(f){
-    return '<div class="card mini"><div class="lab">✈ '+esc(f.label)+' <span class="tag ok">已選定</span></div><h3>'+esc(f.route)+'</h3>'+
+    return '<div class="card mini"><div class="lab">✈ '+esc(f.label)+'</div><h3>'+esc(f.route)+'</h3>'+
       f.rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+
       '<p class="muted">'+esc(f.note)+'</p></div>';
   }).join("");
@@ -363,14 +362,14 @@ function render(){
   // flight options
   var flightOptions = DATA.flightOptions || DEFAULT_DATA.flightOptions;
   function flightCard(o){
-    return '<article class="flight-option '+esc(o.tone||"")+(o.selected?' selected':'')+'">'+(o.selected?'<span class="selected-badge">✓ 已選定（尚未訂票）</span>':'')+'<div class="choice">'+esc(o.choice)+'</div><h3>'+esc(o.name)+'</h3>'+
+    return '<article class="flight-option '+esc(o.tone||"")+(o.selected?' selected':'')+'">'+(o.selected?'<span class="selected-badge">✓ 已選定</span>':'')+'<div class="choice">'+esc(o.choice)+'</div><h3>'+esc(o.name)+'</h3>'+
       '<div class="flight-no">'+esc(o.flight)+'</div><div class="flight-price">'+esc(o.price)+' <small>'+esc(o.priceNote)+'</small></div>'+
       '<ol class="timeline">'+(o.timeline||[]).map(function(t){
         return '<li><time>'+esc(t[0])+'</time><i aria-hidden="true"></i><div><b>'+esc(t[1])+'</b><br><span>'+esc(t[2])+'</span></div></li>';
       }).join("")+'</ol><p class="verdict-line">'+esc(o.verdict)+'</p></article>';
   }
-  document.getElementById("flightOptions").innerHTML = flightOptions.map(flightCard).join("");
-  document.getElementById("returnOptions").innerHTML = (DATA.returnOptions||[]).map(flightCard).join("");
+  var foEl=document.getElementById("flightOptions"); if(foEl) foEl.innerHTML = flightOptions.map(flightCard).join("");
+  var roEl=document.getElementById("returnOptions"); if(roEl) roEl.innerHTML = (DATA.returnOptions||[]).map(flightCard).join("");
   // route
   document.getElementById("routeFlow").innerHTML = DATA.route.map(function(s,i){
     var h='<div class="stop" style="background:'+esc(s.color||"#1d2f45")+'"><b>'+esc(s.name)+'</b><span>'+esc(s.sub)+'</span></div>';
@@ -395,7 +394,7 @@ function render(){
     DATA.budget.map(function(b){
       return "<tr><td><b>"+esc(b.item)+"</b><br><span class='muted'>"+esc(b.note)+"</span></td><td class='r'>"+esc(b.range)+"</td></tr>";
     }).join("")+
-    "<tr class='total'><td>合計（含保險與網路，餐費可調整補差）</td><td class='r'>約 NT$36,000</td></tr>";
+    "<tr class='total'><td>合計（含保險、網路與住宿稅，餐費可調整補差）</td><td class='r'>約 NT$36,000</td></tr>";
   document.getElementById("extraTable").innerHTML =
     "<tr><th>項目（每人）</th><th class='r'>估算</th></tr>"+
     DATA.extras.map(function(b){
@@ -417,7 +416,7 @@ function download(name,text,type){
 function toMarkdown(){
   var lines=["# "+DATA.meta.title,"",DATA.meta.dates+"｜"+DATA.meta.people+" 人｜每人預算目標 NT$"+DATA.meta.budgetTarget,"",DATA.meta.note,"","## 住宿"];
   DATA.stays.forEach(function(s){lines.push("- "+s.dates+" "+s.area+"："+s.name+"（"+s.nights+" 晚，"+s.type+"，"+s.est+"）");});
-  lines.push("","## 航班已訂票（比較紀錄）","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
+  lines.push("","## 航班已訂票","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
   (DATA.flightOptions||DEFAULT_DATA.flightOptions).forEach(function(o){
     lines.push("","### "+o.choice+"："+o.name+"（"+o.price+o.priceNote+"）","- "+o.flight);
     (o.timeline||[]).forEach(function(t){lines.push("- "+t[0]+" "+t[1]+"："+t[2]);});
@@ -440,7 +439,7 @@ function aiPrompt(){
     "保持相同欄位結構（meta / flights / flightOptions / returnOptions / stays / route / days / budget / extras / calc），"+
     "flightOptions 每個方案要有 choice、name、flight、price、priceNote、timeline、verdict；"+
     "days 每天要有 date、dow、title、tag、spots（time、name、desc、travel、map），travel 請標每個移動段落的預估交通時間。"+
-    "預算含機票＋住宿＋交通＋伙食＋旅遊保險＋行動網路，合計約 NT$36,000（原目標三萬五，超出部分餐費可調整補差），門票體驗放 extras。航班已選定長榮早班 BR178＋回程 BR129（每人約 NT$15,161，尚未訂票），不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
+    "預算含機票＋住宿＋交通＋伙食＋旅遊保險＋行動網路＋住宿稅，合計約 NT$36,000（原目標三萬五，超出部分餐費可調整補差），門票體驗放 extras。航班已訂票：長榮 BR132（3/2 08:20–11:55）＋回程 BR131（3/8 12:55–15:05），4 人共 NT$61,712，不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
     "我的修改需求：（在這裡寫你想改什麼，例如嵐山改伏見稻荷）\n\n"+
     JSON.stringify(DATA,null,2);
 }

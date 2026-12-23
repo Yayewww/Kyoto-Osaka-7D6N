@@ -478,7 +478,7 @@
     {
       "date": "3/8",
       "dow": "一",
-      "title": "錦市場・最後採買 → HARUKA 直達關西機場",
+      "title": "退房 → HARUKA 直達關西機場",
       "tag": "賦歸",
       "img": "assets/day1.jpg",
       "spots": [
@@ -579,8 +579,8 @@
     }
   ],
   "calc": {
-    "flight": 15161,
-    "lodgingPerNight": 1400,
+    "flight": 15428,
+    "lodgingPerNight": 1420,
     "nights": 6,
     "transport": 3000,
     "foodPerDay": 1200,
