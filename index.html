@@ -212,7 +212,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
       <div class="sub">4 人同行｜先大阪 3 晚，再往京都玩 3 晚｜清水寺・嵐山・大阪城・海遊館・環球影城・道頓堀</div>
       <span class="datepill"><i>●</i> 2027.03.02（二）— 03.08（一）</span>
       <div class="verdict">
-        <b class="big">長榮早班定案，第一天多玩半天。</b>
+        <b class="big">機票已訂好。</b>
         <p>先大阪 3 晚、再京都 3 晚，環球影城排平日 3/3。航班與住宿已選定、尚未訂，細節見下方總覽，預算見預算區。</p>
       </div>
     </div>
@@ -221,7 +221,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
   <nav class="toc" aria-label="目錄">
     <div class="t">目 錄</div>
     <a href="#overview">航班・住宿總覽</a>
-    <a href="#flight-options">航班已選定：長榮早班</a>
+    <a href="#flight-options">航班已訂票</a>
     <a href="#route">七日路線</a>
     <div class="sec" style="padding:0 8px">逐日行程</div>
     <div class="days" id="tocDays"></div>
@@ -242,12 +242,9 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     </section>
 
     <section id="flight-options">
-      <h2>航班已選定：長榮早班</h2>
-      <h3 class="serif">去程選項</h3><div class="flight-grid" id="flightOptions"></div>
-      <h3 class="serif">回程選項（3/8）</h3><div class="flight-grid" id="returnOptions"></div>
+      <h2>航班已訂票</h2>
       <div class="note">
-        <b>已定案：去程 BR178＋回程 BR129。</b>其他選項保留作比較紀錄；時刻皆為預估，訂票前官網確認。
-      </div>
+        <b>已訂票：去程 BR132（08:20–11:55）＋回程 BR131（12:55–15:05）。</b></div>
       <p class="muted">航班與價格：2027/3/2 去、3/8 回，4 人經濟艙，Google Flights 2026/12/21 查詢；已選定但尚未訂票，價格、班表與行李額度以訂票時長榮官網為準。</p>
     </section>
 
@@ -420,7 +417,7 @@ function download(name,text,type){
 function toMarkdown(){
   var lines=["# "+DATA.meta.title,"",DATA.meta.dates+"｜"+DATA.meta.people+" 人｜每人預算目標 NT$"+DATA.meta.budgetTarget,"",DATA.meta.note,"","## 住宿"];
   DATA.stays.forEach(function(s){lines.push("- "+s.dates+" "+s.area+"："+s.name+"（"+s.nights+" 晚，"+s.type+"，"+s.est+"）");});
-  lines.push("","## 航班已選定：長榮早班（比較紀錄）","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
+  lines.push("","## 航班已訂票（比較紀錄）","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
   (DATA.flightOptions||DEFAULT_DATA.flightOptions).forEach(function(o){
     lines.push("","### "+o.choice+"："+o.name+"（"+o.price+o.priceNote+"）","- "+o.flight);
     (o.timeline||[]).forEach(function(t){lines.push("- "+t[0]+" "+t[1]+"："+t[2]);});
