@@ -273,7 +273,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
     <section id="budget">
       <h2>預算試算</h2>
       <div class="card">
-        <h3 class="serif" style="margin-top:0">每人花費明細（機票＋住宿＋交通＋伙食＋保險＋網路＋住宿稅）</h3>
+        <h3 class="serif" style="margin-top:0">每人花費明細（機票＋住宿＋機場 HARUKA＋保險＋網路＋住宿稅）</h3>
         <div style="overflow-x:auto"><table id="budgetTable"></table></div>
         <p class="muted">機票為已訂實際價；住宿為已選方案價（已訂房）；其餘為估算區間，實際以訂購當下為準。</p>
       </div>
@@ -422,9 +422,9 @@ function download(name,text,type){
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
 function toMarkdown(){
-  var lines=["# "+DATA.meta.title,"",DATA.meta.dates+"｜"+DATA.meta.people+" 人｜每人預算目標 NT$"+DATA.meta.budgetTarget,"",DATA.meta.note,"","## 住宿"];
+  var lines=["# "+DATA.meta.title,"",DATA.meta.dates+"｜"+DATA.meta.people+" 人","",DATA.meta.note,"","## 住宿"];
   DATA.stays.forEach(function(s){lines.push("- "+s.dates+" "+s.area+"："+s.name+"（"+s.nights+" 晚，"+s.type+"，"+s.est+"）");});
-  lines.push("","## 航班已訂票","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪市區 南海／JR 預估 35–65 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
+  lines.push("","## 航班已訂票","- 入境＋領行李預估 45–60 分鐘；關西機場 → 大阪站 HARUKA 預估約 47 分鐘；回程京都 → 關西機場 HARUKA 直達預估 76–81 分鐘。");
   (DATA.flightOptions||DEFAULT_DATA.flightOptions).forEach(function(o){
     lines.push("","### "+o.choice+"："+o.name+"（"+o.price+o.priceNote+"）","- "+o.flight);
     (o.timeline||[]).forEach(function(t){lines.push("- "+t[0]+" "+t[1]+"："+t[2]);});
@@ -435,7 +435,7 @@ function toMarkdown(){
     lines.push("","### "+d.date+"（"+d.dow+"）"+d.title);
     d.spots.forEach(function(sp){lines.push("- **"+sp.time+" "+sp.name+"**："+sp.desc+(sp.travel?"（交通預估："+sp.travel+"）":""));});
   });
-  lines.push("","## 預算（每人，含機票住宿交通伙食保險網路）");
+  lines.push("","## 預算（每人，含機票、住宿、機場 HARUKA、保險、網路、住宿稅；不含餐費與市區交通）");
   DATA.budget.forEach(function(b){lines.push("- "+b.item+"："+b.range+"（"+b.note+"）");});
   lines.push("","## 額外預算（門票體驗，另計）");
   DATA.extras.forEach(function(b){lines.push("- "+b.item+"："+b.range);});
@@ -444,10 +444,10 @@ function toMarkdown(){
 function aiPrompt(){
   return "你是一位旅遊行程編輯。以下是我們 4 人京都大阪旅遊的結構化行程 JSON。"+
     "請依照我的修改需求調整內容，並「只回傳修改後的完整 JSON」（不要加說明文字、不要用 markdown code fence 包住），"+
-    "保持相同欄位結構（meta / flights / flightOptions / returnOptions / stays / route / days / budget / extras / calc），"+
-    "flightOptions 每個方案要有 choice、name、flight、price、priceNote、timeline、verdict；"+
+    "保持相同欄位結構（meta / flights / stays / route / days / budget / extras），"+
+    
     "days 每天要有 date、dow、title、tag、spots（time、name、desc、travel、map），travel 請標每個移動段落的預估交通時間。"+
-    "預算含機票＋住宿＋交通＋伙食＋旅遊保險＋行動網路＋住宿稅，合計約 NT$26,700–27,400 不含餐費（原目標三萬五含餐費，餐費看個人可調整補差），門票體驗放 extras。航班已訂票：長榮 BR132（3/2 08:20–11:55）＋回程 BR131（3/8 12:55–15:05），4 人共 NT$61,712，不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
+    "預算含機票＋住宿＋機場來回 HARUKA＋旅遊保險＋行動網路＋住宿稅，合計約 NT$26,700–27,400／人；餐費與市區交通看個人、兩對各自算，門票體驗放 extras。住宿已訂房，機場來回已定案搭 HARUKA（票出發前買）。航班已訂票：長榮 BR132（3/2 08:20–11:55）＋回程 BR131（3/8 12:55–15:05），4 人共 NT$61,712，不要改航班。先大阪 3 晚再京都 3 晚，環球排平日 3/3。\n\n"+
     "我的修改需求：（在這裡寫你想改什麼，例如嵐山改伏見稻荷）\n\n"+
     JSON.stringify(DATA,null,2);
 }
